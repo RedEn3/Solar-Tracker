@@ -85,6 +85,7 @@ const float DEADBAND_DEG = 1.5;
 // Maksymalny akceptowany przechyl
 const float TRUST_LIMIT_DEG = 65.0;
 
+unsigned long rxBytes = 0, lastRxReport = 0;
 
 // ==================================================
 // UART2 - ODBIOR DANYCH Z ESP32-CAM
@@ -221,6 +222,7 @@ void readSensorUART() {
   while (ArduinoSerial.available()) {
 
     char c = ArduinoSerial.read();
+    rxBytes++;
 
     if (c == '<') {
 
@@ -316,5 +318,9 @@ void loop() {
 
   // Odbieranie danych z ESP32-CAM
   readSensorUART();
+  if (millis() - lastRxReport > 2000) {
+  lastRxReport = millis();
+  Serial.printf("RX bajty: %lu\n", rxBytes);
+}
 
 }

@@ -9,8 +9,8 @@
 // =====================================================
 
 // I2C
-#define I2C_SDA 15
-#define I2C_SCL 14
+#define I2C_SDA 14
+#define I2C_SCL 15
 
 // UART do Waveshare
 #define UART_TX 13
